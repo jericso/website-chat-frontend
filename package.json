@@ -7,7 +7,12 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:ui": "rm -rf dist && npm run build",
+    "deploy-local": "rm -rf /var/www/localhost/html/* && cp -r dist/* /var/www/localhost/html",
+    "deploy-dev": "ssh jericso@dev.prolegoma.com \"rm -rf /var/www/chat.prolegoma.com/html/*\" && scp -r dist/* jericso@dev.prolegoma.com:/var/www/chat.prolegoma.com/html",
+    "deploy-local:full": "npm run build:ui && npm run deploy-local",
+    "deploy-dev:full": "npm run build:ui && npm run deploy-dev"
   },
   "dependencies": {
     "react": "^19.2.8",
