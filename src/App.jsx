@@ -25,15 +25,26 @@ function App() {
     setLoading(false);
     if (import.meta.env.DEV) console.log('Response from API:', data);
   };
+
+  const copyright = (
+    <footer className="copyright-footer">
+      &copy; Copyright {new Date().getFullYear()} Prolegoma.com
+    </footer>
+  );
+
   return (
     <div style={{ padding: 20 }}>
       <h2>Prolegoma Chat</h2>
-      <div style={{ marginBottom: 20 }}>
+      <div className="chat-text" style={{ marginBottom: 20 }}>
         {messages.map((m, i) => (
           <div key={i} style={{ margin: '10px 0' }}>
             <strong>{m.role === 'user' ? 'You' : 'AI'}:</strong>
             {m.role === 'assistant' ? (
-              <Suspense fallback={<div style={{ whiteSpace: 'pre-wrap' }}>{m.content}</div>}>
+              <Suspense
+                fallback={
+                  <div style={{ whiteSpace: 'pre-wrap' }}>{m.content}</div>
+                }
+              >
                 <Markdown>{m.content}</Markdown>
               </Suspense>
             ) : (
@@ -63,6 +74,7 @@ function App() {
                 if (canSend) sendMessage();
               }
             }}
+            className="chat-text"
             placeholder="Type a message..."
             disabled={loading}
           />
@@ -71,6 +83,7 @@ function App() {
           {loading ? 'Sending…' : 'Send'}
         </Button>
       </Form>
+      {copyright}
     </div>
   );
 }
