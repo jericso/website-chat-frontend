@@ -14,6 +14,59 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
+/* Three bouncing dots shown while waiting for the AI's reply */
+.typing-indicator {
+  display: flex;
+  gap: 5px;
+  padding: 8px 0;
+}
+
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6c757d;
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+/* Pulse instead of bounce for people who turn off motion */
+@media (prefers-reduced-motion: reduce) {
+  .typing-indicator span {
+    animation-name: typing-fade;
+  }
+}
+
+@keyframes typing-fade {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 .copyright-footer {
   text-align: center;
   font-size: 0.8em;
