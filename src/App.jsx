@@ -70,7 +70,7 @@ function App() {
 
   return (
     <div style={{ padding: 20 }}>
-      <h2>Prolegoma Chat</h2>
+      <h2>Chat</h2>
       <div className="chat-text" style={{ marginBottom: 20 }}>
         {messages.map((m, i) =>
           m.role === 'error' ? (
